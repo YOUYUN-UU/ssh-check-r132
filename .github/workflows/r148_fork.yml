@@ -61,9 +61,9 @@ jobs:
           def precheck():
               for k in range(4):
                   try:
-                      s = socket.create_connection((HOST, 22), timeout=5); s.settimeout(3)
+                      s = socket.create_connection((HOST, 22), timeout=5); s.settimeout(2.5)
                       data = b''; t0 = time.time()
-                      while len(data) < 300 and time.time() - t0 < 3:
+                      while len(data) < 300 and time.time() - t0 < 2.5:
                           try:
                               b = s.recv(200)
                           except socket.timeout:
@@ -76,6 +76,7 @@ jobs:
                           return True, data.decode('utf-8','replace').replace('\r','').replace('\n','/')[:120]
                       if b'Not allowed' in data:
                           return True, 'BUSY_NOT_ALLOWED'
+                      return True, 'TCP_OK_NOBANNER'
                   except Exception: pass
                   time.sleep(1.0)
               return False, ''
